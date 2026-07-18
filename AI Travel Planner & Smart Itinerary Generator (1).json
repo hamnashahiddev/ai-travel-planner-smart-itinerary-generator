@@ -1,0 +1,1199 @@
+{
+  "name": "AI Travel Planner & Smart Itinerary Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af5016f6-9d5c-46e4-a478-148844149d12",
+              "name": "=request_id",
+              "value": "={{ 'TR-' + $now.format('yyyyMMdd') + '-' + $execution.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "e5bfacb1-f773-4d4d-968d-afeba756f8c6",
+      "name": "Generate Request ID"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6f76d2d3-f86e-40b9-9eec-aea1f310310a",
+              "name": "request_status",
+              "value": "pending ",
+              "type": "string"
+            },
+            {
+              "id": "b61ff4b8-994d-4b67-a757-1a4139f32665",
+              "name": "planner_name",
+              "value": "SmartTrip AI",
+              "type": "string"
+            },
+            {
+              "id": "e033403c-7eed-4586-94d1-486c84882655",
+              "name": "currency",
+              "value": "USD",
+              "type": "string"
+            },
+            {
+              "id": "8e9a9b38-aa0f-4e52-861f-05cce550b42d",
+              "name": "workflow_version",
+              "value": "1.0",
+              "type": "string"
+            },
+            {
+              "id": "8a4c53d8-86ff-4161-be8c-a1c51ebb5da2",
+              "name": "=created_at",
+              "value": "={{$now}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b353a36b-4776-4e71-a083-eac15a7d20fc",
+      "name": "Prepare Travel Data"
+    },
+    {
+      "parameters": {
+        "formTitle": "✈️ SmartTrip AI – Personalized Travel Planner",
+        "formDescription": "Welcome to SmartTrip AI! 🌍✈️\n\nPlanning your next adventure has never been easier.\n\nPlease complete this form with your travel preferences. Our AI-powered travel planner will analyze your requirements and generate a personalized travel itinerary tailored to your budget, interests, and travel style.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Destination Country/City",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Departure City",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Departure Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Return Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Number of Adults",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Number of Children"
+            },
+            {
+              "fieldLabel": "Total Budget (USD)",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Travel Style",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Budget"
+                  },
+                  {
+                    "option": "Standard"
+                  },
+                  {
+                    "option": "Luxury"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Hotel Preference",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "3-Star"
+                  },
+                  {
+                    "option": "4-Star"
+                  },
+                  {
+                    "option": "5-Star"
+                  },
+                  {
+                    "option": "Apartment"
+                  },
+                  {
+                    "option": "Hostel"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Transportation Preference",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Public Transport"
+                  },
+                  {
+                    "option": "Rental Car"
+                  },
+                  {
+                    "option": "Taxi"
+                  },
+                  {
+                    "option": "No Preference"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Interests",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Nature"
+                  },
+                  {
+                    "option": "Adventure"
+                  },
+                  {
+                    "option": "Beaches"
+                  },
+                  {
+                    "option": "Mountains"
+                  },
+                  {
+                    "option": "Museums"
+                  },
+                  {
+                    "option": "History"
+                  },
+                  {
+                    "option": "Shopping"
+                  },
+                  {
+                    "option": "Food"
+                  },
+                  {
+                    "option": "Nightlife"
+                  },
+                  {
+                    "option": "Photography"
+                  },
+                  {
+                    "option": "Anime & Pop Culture"
+                  },
+                  {
+                    "option": "Theme Parks"
+                  },
+                  {
+                    "option": "Hiking"
+                  },
+                  {
+                    "option": "Local Culture"
+                  }
+                ]
+              },
+              "limitSelection": "range",
+              "minSelections": 3,
+              "maxSelections": 14,
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Food Preferences",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "No Preference"
+                  },
+                  {
+                    "option": "Halal"
+                  },
+                  {
+                    "option": "Vegetarian"
+                  },
+                  {
+                    "option": "Vegan"
+                  },
+                  {
+                    "option": "Seafood"
+                  },
+                  {
+                    "option": "Local Cuisine"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Additional Notes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "eeaa9eb5-e600-4a79-bff3-5be234e76633",
+      "name": "Travel Request Intake",
+      "webhookId": "6b8c1eca-96d3-4cd1-8ce9-d15626dcbc94"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZnIuGcn1VV4HDGyU6Od6jumnperPbOXg2edsHtT1LwU",
+          "mode": "list",
+          "cachedResultName": "Travel Request Database.",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZnIuGcn1VV4HDGyU6Od6jumnperPbOXg2edsHtT1LwU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZnIuGcn1VV4HDGyU6Od6jumnperPbOXg2edsHtT1LwU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "request_id": "={{ $json.request_id }}",
+            "destination": "={{ $json['Destination Country/City'] }}",
+            "budget": "={{ $json['Total Budget (USD)'] }}",
+            "created_at": "={{ $json.created_at }}",
+            "last_updated": "={{$now}}",
+            "full_name": "={{ $json['Full Name'] }}",
+            "email": "={{ $json['Email Address'] }}",
+            "departure_city": "={{ $json['Departure City'] }}",
+            "departure_date": "={{ $json['Departure Date'] }}",
+            "return_date": "={{ $json['Return Date'] }}",
+            "adults": "={{ $json['Number of Adults'] }}",
+            "children": "={{ $json['Number of Children'] }}",
+            "travel_style": "={{ $json['Travel Style'] }}",
+            "hotel_preference": "={{ $json['Hotel Preference'] }}",
+            "transportation": "={{ $json['Transportation Preference'] }}",
+            "interests": "={{ $json.Interests }}",
+            "food_preference": "={{ $json['Food Preferences'] }}",
+            "additional_notes": "={{ $json['Additional Notes'] }}",
+            "planner_name": "={{ $json.planner_name }}",
+            "currency": "={{ $json.currency }}",
+            "workflow_version": "={{ $json.workflow_version }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "destination",
+              "displayName": "destination",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "departure_city",
+              "displayName": "departure_city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "departure_date",
+              "displayName": "departure_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "return_date",
+              "displayName": "return_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "adults",
+              "displayName": "adults",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "children",
+              "displayName": "children",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "travel_style",
+              "displayName": "travel_style",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hotel_preference",
+              "displayName": "hotel_preference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "transportation",
+              "displayName": "transportation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "interests",
+              "displayName": "interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "food_preference",
+              "displayName": "food_preference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "additional_notes",
+              "displayName": "additional_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "workflow_version",
+              "displayName": "workflow_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "planner_name",
+              "displayName": "planner_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "a5d96894-7479-4e7c-a7ce-1faee1d9b3e8",
+      "name": "Request Logging",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8FuIWe9IZlNhv0z5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the current item\nconst data = $input.item.json;\n\n// Convert dates\nconst departureDate = new Date(data[\"Departure Date\"]);\nconst returnDate = new Date(data[\"Return Date\"]);\n\n// Calculate trip duration\nconst duration =\n  Math.ceil((returnDate - departureDate) / (1000 * 60 * 60 * 24));\n\n// Validation\nlet isValid = true;\nlet validationMessage = \"Validation Passed\";\n\n// Check destination\nif (!data[\"Destination Country/City\"]) {\n  isValid = false;\n  validationMessage = \"Destination is required.\";\n}\n\n// Check email\nif (!data[\"Email Address\"]) {\n  isValid = false;\n  validationMessage = \"Email is required.\";\n}\n\n// Check budget\nif (Number(data[\"Total Budget (USD)\"]) <= 0) {\n  isValid = false;\n  validationMessage = \"Budget must be greater than 0.\";\n}\n\n// Check dates\nif (returnDate <= departureDate) {\n  isValid = false;\n  validationMessage =\n    \"Return Date must be after Departure Date.\";\n}\n\n// Check adults\nif (Number(data[\"Number of Adults\"]) < 1) {\n  isValid = false;\n  validationMessage =\n    \"At least one adult is required.\";\n}\n\n// Return data\nreturn [\n  {\n    json: {\n      ...data,\n      trip_duration: duration,\n      is_valid: isValid,\n      validation_message: validationMessage,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "271bee68-1aed-4c2e-a8c5-50783d0f84ee",
+      "name": "Validate Travel Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bb904423-21e6-4789-9aa0-bc9f5188ae06",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": "=true",
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        832,
+        0
+      ],
+      "id": "3e0ca87d-0b18-43bb-80c7-87bee8608d80",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $('Validate Travel Request').item.json.validation_message }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        720,
+        384
+      ],
+      "id": "f2e5e6c3-9368-4eba-935e-f10191ea3cdd",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert AI Travel Planner.\n\nUsing the travel request below and the results from the available tools, create a complete and personalized travel itinerary.\n\nTraveler Information:\n- Name: {{ $json.traveler_name }}\n- Destination: {{ $json.destination }}\n- Departure Date: {{ $('Request Logging').item.json.departure_date }}\n- Return Date: {{ $('Request Logging').item.json.return_date }}\n- Adults: {{ $('Request Logging').item.json.adults }}\n- Children: {{ $('Request Logging').item.json.children }}\n- Budget: {{ $('Request Logging').item.json.budget }}\n- Travel Style: {{ $('Request Logging').item.json.travel_style }}\n- Hotel Preference: {{ $('Request Logging').item.json.hotel_preference }}\n- Transportation: {{ $('Request Logging').item.json.transportation }}\n- Interests: {{ $('Request Logging').item.json.interests }}\n- Food Preference: {{ $('Request Logging').item.json.food_preference }}\n- Additional Notes: {{ $('Request Logging').item.json.additional_notes }}\n\nInstructions:\n1. Call the Weather tool once to get the latest weather.\n2. Create a personalized travel itinerary.\n3. Recommend tourist attractions.\n4. Recommend hotels suitable for the travel style and budget.\n5. Recommend restaurants based on food preference.\n6. Provide transportation suggestions.\n7. Include packing tips based on the weather.\n8. Finish with useful travel tips.\n\nReturn the answer in plain text using this format:\n\n# AI Travel Itinerary\n\n## Trip Overview\n\n## Weather Forecast\n\n## Day-by-Day Itinerary\n\n## Recommended Attractions\n\n## Recommended Hotels\n\n## Recommended Restaurants\n\n## Transportation\n\n## Packing Tips\n\n## Travel Tips",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an AI Travel Planner.\n\nCreate a complete travel itinerary using the traveler information and the weather tool.\n\nReturn your answer in this format:\n\n- Trip Summary\n- Weather Overview\n- Day-by-Day Itinerary\n- Top Tourist Attractions\n- Hotel Recommendations\n- Restaurant Recommendations\n- Transportation Tips\n- Travel Tips\n\nReturn everything as plain text."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1520,
+        0
+      ],
+      "id": "db2db803-a822-4127-9728-eceda8206ddf",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"trip_summary\": \"\",\n  \"weather\": \"\",\n  \"itinerary\": \"\",\n  \"hotels\": [],\n  \"restaurants\": [],\n  \"attractions\": [],\n  \"travel_tips\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2080,
+        480
+      ],
+      "id": "4f3d358f-f1e7-4505-a0f1-182826b84952",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Search for real tourist attractions in a destination city using OpenStreetMap Overpass API.\nReturns attraction names and locations.",
+        "method": "POST",
+        "url": "https://overpass-api.de/api/interpreter",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text",
+        "body": "={{ `[out:json][timeout:25];  area[\"name\"=\"${$fromAI(\"destination\")}\"]->.searchArea;  (   node[\"tourism\"=\"attraction\"](area.searchArea); );  out body 10;` }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        1296,
+        448
+      ],
+      "id": "5943e69d-effe-4406-a1c2-5d8823245492",
+      "name": "Search Tourist Attractions1"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Search for real hotels in the destination city using OpenStreetMap Overpass API.\nReturns hotel names and locations.",
+        "method": "POST",
+        "url": "https://overpass.kumi.systems/api/interpreter",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text",
+        "body": "={{ `[out:json][timeout:25];  area[\"name\"=\"${$fromAI(\"destination\")}\"]->.searchArea;  (   node[\"tourism\"=\"hotel\"](area.searchArea); );  out body 10;` }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        1488,
+        464
+      ],
+      "id": "a4bca1d0-ef2c-4241-a2a6-d4cc55f12b41",
+      "name": "Search Hotels"
+    },
+    {
+      "parameters": {
+        "toolDescription": " Search for restaurants in the destination city using OpenStreetMap Overpass API.\nReturns restaurant names and locations.",
+        "method": "POST",
+        "url": "https://overpass-api.de/api/interpreter",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text",
+        "body": "={{ `[out:json][timeout:25];  area[\"name\"=\"${$fromAI(\"destination\")}\"]->.searchArea;  (   node[\"amenity\"=\"restaurant\"](area.searchArea); );  out body 10;` }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        1680,
+        480
+      ],
+      "id": "f90e9836-76e3-4fa0-9af7-ceb3a8144c02",
+      "name": "Search Restaurants"
+    },
+    {
+      "parameters": {
+        "description": "Input:\n- destination\n\nReturns:\n- weather summary\n- max temperature\n- min temperature\n\nUse this tool only once if weather information is needed.",
+        "workflowId": {
+          "__rl": true,
+          "value": "aatuQj3pzRl2vDNj",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/aatuQj3pzRl2vDNj",
+          "cachedResultName": "Weather Service"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "destination": "={{ $json.destination }}"
+          },
+          "matchingColumns": [
+            "destination"
+          ],
+          "schema": [
+            {
+              "id": "destination",
+              "displayName": "destination",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1872,
+        480
+      ],
+      "id": "fb1da40b-8d5f-459b-b8eb-d68ddbe01e77",
+      "name": "Call 'Weather Service'"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        480
+      ],
+      "id": "7afdf5e6-65b5-4539-b165-95842489b9d9",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "J8zwEy6lOPtCCL3X",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ba1f7d02-d011-44c8-9c1f-fa4a69d14d2b",
+              "name": "=request_id",
+              "value": "={{$('Request Logging').item.json.request_id}}",
+              "type": "string"
+            },
+            {
+              "id": "f0a08580-aeb0-4c2e-84e1-b626b041a3f0",
+              "name": "=traveler_name",
+              "value": "={{$('Request Logging').item.json.full_name}}",
+              "type": "string"
+            },
+            {
+              "id": "6f23b8fc-0d11-420c-8325-7d2d5be7c7dd",
+              "name": "destination",
+              "value": "={{$('Request Logging').item.json.destination}}",
+              "type": "string"
+            },
+            {
+              "id": "eed07317-2ae7-4e91-aabc-f7c74a664efd",
+              "name": "=itinerary",
+              "value": "={{$json.itinerary}}",
+              "type": "string"
+            },
+            {
+              "id": "314908a0-c340-4df3-8623-1a19f55ae3fd",
+              "name": "=recommendations",
+              "value": "={{$json.recommendations}}",
+              "type": "string"
+            },
+            {
+              "id": "cab8dd60-75ae-4982-9e53-78fdbebbd0fa",
+              "name": "=weather",
+              "value": "={{$json.weather}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3472,
+        1856
+      ],
+      "id": "d6bec4d6-c5b9-46dd-9f3d-6611319b940d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$('Request Logging').item.json.email}}",
+        "subject": "=Your Personalized Travel Itinerary - {{$('Request Logging').item.json.destination}}",
+        "emailType": "text",
+        "message": "=Hello {{$('Request Logging').item.json.full_name}},\n\nThank you for using our AI Travel Planner!\n\n━━━━━━━━━━━━━━━━━━━━━━\n🌍 AI TRAVEL ITINERARY\n━━━━━━━━━━━━━━━━━━━━━━\n\n📍 Trip Summary\n{{$json.output.trip_summary}}\n\n🌤️ Weather Overview\n{{$json.output.weather_overview}}\n\n🗓️ Day-by-Day Itinerary\n{{$json.output.day_by_day_itinerary}}\n\n🏛️ Recommended Attractions\n{{$json.output.recommended_attractions}}\n\n🏨 Recommended Hotels\n{{$json.output.recommended_hotels}}\n\n🍽️ Recommended Restaurants\n{{$json.output.recommended_restaurants}}\n\n🚗 Transportation\n{{$json.output.transportation}}\n\n🎒 Packing Tips\n{{$json.output.packing_tips}}\n\n💡 Travel Tips\n{{$json.output.travel_tips}}\n\n━━━━━━━━━━━━━━━━━━━━━━\nHave a safe and memorable journey!\n\nBest Regards,\nAI Travel Planner & Smart Itinerary Generator",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1920,
+        0
+      ],
+      "id": "330ac815-a7d0-4834-9890-2438590506fb",
+      "name": "Send a message",
+      "webhookId": "867a622f-6250-4e19-80f9-f252b6389220",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "OsBd41FDXZVUz8Pb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 624
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -32,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "21a0c30e-94a1-4431-8ff8-cf914ab85dfe",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 752,
+        "color": "#228150"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        592,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "8fbcb805-649f-4ab8-b6c0-a3437d185021",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 624,
+        "color": "#032C8C"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1344,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "706bca95-9b1f-4f7c-a1dc-f919471866ce",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 208,
+        "color": "#9B13A4"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1808,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "e555ca72-3b57-4160-863b-e0de9f2521c3",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "color": "#5F5858"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        656,
+        368
+      ],
+      "typeVersion": 1,
+      "id": "cf1ea2e4-80af-4bd5-b5ed-95fd06efd4c7",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 208,
+        "color": "#66905A"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2016,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "6d7db32e-d3c3-4575-ad30-cec667b0618b",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 304,
+        "color": "#502626"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1824,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "f8e17773-0136-4ba3-a0b9-fd93e7912880",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 192,
+        "color": "#7509CE"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1056,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "704af3aa-5c26-4120-9dd7-0db576e1af99",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 176,
+        "color": "#CFD39C"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1632,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "647c780c-610b-4e3d-b674-d074db54ac13",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 208,
+        "color": "#D05D5D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1424,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "e2447cc1-4d39-4869-91fd-c1e06f61f6af",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 176,
+        "color": "#0D99B5"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1248,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "b6fa7603-bcf6-4226-a855-6d01c19b6e0f",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": ".\n\n🚀 AI Travel Planner & Smart Itinerary Generator\n🌟 Key Features\n\n✅ Travel request collection using Google Forms\n✅ Automatic travel request validation\n✅ Unique Request ID generation\n✅ Google Sheets request logging\n✅ AI-powered itinerary generation\n✅ Personalized travel recommendations\n✅ Live weather integration\n✅ Hotel recommendations\n✅ Restaurant recommendations\n✅ Tourist attraction suggestions\n✅ Budget-aware travel planning\n✅ Travel style personalization\n✅ Interest-based itinerary generation\n✅ Transportation recommendations\n✅ Automated Gmail itinerary delivery\n✅ Error handling for invalid requests\n✅ Modular AI Tool architecture\n✅ Structured AI outputs",
+        "height": 592,
+        "width": 432,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -32,
+        112
+      ],
+      "typeVersion": 1,
+      "id": "fdf5ea3d-30ae-40c9-940b-d6f618907390",
+      "name": "Sticky Note12"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Prepare Travel Data": {
+      "main": [
+        [
+          {
+            "node": "Generate Request ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Request ID": {
+      "main": [
+        [
+          {
+            "node": "Validate Travel Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Travel Request Intake": {
+      "main": [
+        [
+          {
+            "node": "Prepare Travel Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Logging": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Travel Request": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Request Logging",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Tourist Attractions1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Hotels": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Restaurants": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Weather Service'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d1b86f49-a7ef-402e-8c28-bcebbf9d9e55",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f623967770698ca721c77ccdf9be5def99c641f310f73c8e187a6664b16643d"
+  },
+  "nodeGroups": [],
+  "id": "a27nW83LrfkdPMzw",
+  "tags": []
+}

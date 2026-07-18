@@ -1,0 +1,352 @@
+{
+  "name": "Weather Service",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://geocoding-api.open-meteo.com/v1/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "=name",
+              "value": "={{$json.destination}}"
+            },
+            {
+              "name": "count",
+              "value": "1"
+            },
+            {
+              "name": "language",
+              "value": "en"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        384,
+        752
+      ],
+      "id": "4d1fad16-0cd6-49b8-bc5b-47c533595249",
+      "name": "Get Coordinates1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a515ce77-b1df-42f3-91bc-2fef9729e0ce",
+              "leftValue": "={{ $json.generationtime_ms }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        752
+      ],
+      "id": "200aef5b-1b72-4abd-bdcc-b54c78c58495",
+      "name": "Coordinates Found?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ef723e34-0b9a-43c4-96ec-2e7415b1f261",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "a8225988-bce2-4196-93dc-94d73e3fb23a",
+              "name": "error",
+              "value": "Destination not found",
+              "type": "string"
+            },
+            {
+              "id": "e22e409d-a9f3-4358-889a-f3c6d78a304f",
+              "name": "message",
+              "value": "The destination city could not be found. Please check the spelling and try again.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1024,
+        1056
+      ],
+      "id": "36c8e989-e7d2-4ac7-9c30-2f27c9cd1eab",
+      "name": "Destination Not Found"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "latitude",
+              "value": "={{ $json.results[0].latitude }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ $json.results[0].longitude }}"
+            },
+            {
+              "name": "daily",
+              "value": "temperature_2m_max"
+            },
+            {
+              "name": "daily",
+              "value": "temperature_2m_max,temperature_2m_min"
+            },
+            {
+              "name": "hourly",
+              "value": "temperature_2m,precipitation_probability"
+            },
+            {
+              "name": "timezone",
+              "value": "auto"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        976,
+        752
+      ],
+      "id": "a8d827cf-f4be-4cb4-a0d7-2a8061343011",
+      "name": "Get Weather Forecast node"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "destination"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        752
+      ],
+      "id": "d51b3b71-965b-4b7b-b2e3-d8338948f12e",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5e431dac-0852-46f7-991e-2476617549de",
+              "name": "=destination",
+              "value": "={{$node[\"Get Coordinates1\"].json.results[0].name}}",
+              "type": "string"
+            },
+            {
+              "id": "35df4b9a-4c96-4daf-9214-7f61e6eecc64",
+              "name": "=max_temperature",
+              "value": "={{$json.daily.temperature_2m_max[0]}}",
+              "type": "string"
+            },
+            {
+              "id": "02e7079c-5db5-4ed4-8d03-a26b6e8d72ac",
+              "name": "=min_temperature",
+              "value": "={{$json.daily.temperature_2m_min[0]}}",
+              "type": "string"
+            },
+            {
+              "id": "d8e496e0-032b-47e8-b865-694db7837f2e",
+              "name": "=timezone",
+              "value": "={{ $json.timezone }}",
+              "type": "string"
+            },
+            {
+              "id": "0c81d55d-9d50-4226-903b-046f7413e926",
+              "name": "=country",
+              "value": "{{$node[\"Get Coordinates1\"].json.results[0].country}",
+              "type": "string"
+            },
+            {
+              "id": "18091371-86e5-4220-b184-d68199abbc25",
+              "name": "=precipitation_probability",
+              "value": "={{$json.daily.precipitation_probability_max[0]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        752
+      ],
+      "id": "2459a5f9-e7a2-40aa-a70e-19543ee79fc1",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "content": "🌦️ Weather Service Workflow\n🌟 Key Features\n✅ Dedicated reusable weather workflow\n✅ Triggered from the main AI workflow\n✅ Destination-to-coordinate conversion\n✅ Open-Meteo Geocoding API integration\n✅ Open-Meteo Weather Forecast API integration\n✅ Automatic destination validation\n✅ Invalid destination detection\n✅ Live temperature retrieval\n✅ Maximum temperature forecasting\n✅ Minimum temperature forecasting\n✅ Timezone detection\n✅ Country identification\n✅ Clean structured weather response\n✅ Modular service architecture",
+        "height": 432,
+        "width": 416,
+        "color": "#2F0909"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "3f832903-cd19-4ed9-9926-96c1ee20f62d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "color": "#8E8585"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        960,
+        1040
+      ],
+      "typeVersion": 1,
+      "id": "11c19f5f-9a99-45ca-b57d-7bbdd88ea739",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 720,
+        "color": "#2D929F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        80,
+        752
+      ],
+      "typeVersion": 1,
+      "id": "b1a1b760-7104-4327-9c78-f3d1832a2f54",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "width": 624,
+        "color": "#D36F92"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        752
+      ],
+      "typeVersion": 1,
+      "id": "1b487479-4a06-4334-868c-8c744bfb164d",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get Coordinates1": {
+      "main": [
+        [
+          {
+            "node": "Coordinates Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coordinates Found?": {
+      "main": [
+        [
+          {
+            "node": "Get Weather Forecast node",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Destination Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather Forecast node": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get Coordinates1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "32215d2b-abad-42ba-9773-1492c450d197",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f623967770698ca721c77ccdf9be5def99c641f310f73c8e187a6664b16643d"
+  },
+  "nodeGroups": [],
+  "id": "aatuQj3pzRl2vDNj",
+  "tags": []
+}

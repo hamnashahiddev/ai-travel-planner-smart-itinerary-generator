@@ -1,0 +1,152 @@
+{
+  "request_id": "TR-20260718-001",
+  "status": "Completed",
+  "generated_at": "2026-07-18T15:30:00Z",
+  "traveler": {
+    "full_name": "Sarah Johnson",
+    "email": "sarah.johnson@example.com",
+    "departure_city": "New York",
+    "destination": "Paris",
+    "departure_date": "2026-08-10",
+    "return_date": "2026-08-17",
+    "adults": 2,
+    "children": 0,
+    "budget": 5000,
+    "currency": "USD",
+    "travel_style": "Luxury",
+    "hotel_preference": "5-Star",
+    "transportation": "Rental Car",
+    "food_preference": "Halal",
+    "interests": [
+      "Museums",
+      "Shopping",
+      "Historical Sites",
+      "Photography"
+    ],
+    "additional_notes": "Celebrating our anniversary and looking for romantic experiences."
+  },
+  "weather": {
+    "destination": "Paris",
+    "country": "France",
+    "timezone": "Europe/Paris",
+    "weather_overview": "Mostly sunny with mild temperatures throughout the week.",
+    "max_temperature": 29.5,
+    "min_temperature": 18.7
+  },
+  "itinerary": {
+    "trip_summary": "Enjoy a luxurious 7-day getaway in Paris featuring iconic landmarks, world-class museums, fine dining, and romantic evening experiences while taking advantage of pleasant summer weather.",
+    "day_by_day_itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival & Eiffel Tower",
+        "activities": [
+          "Hotel check-in",
+          "Visit the Eiffel Tower",
+          "Walk through Champ de Mars",
+          "Seine River evening cruise"
+        ]
+      },
+      {
+        "day": 2,
+        "title": "Art & Culture",
+        "activities": [
+          "Louvre Museum",
+          "Tuileries Garden",
+          "Luxury shopping on Champs-Élysées"
+        ]
+      },
+      {
+        "day": 3,
+        "title": "Historic Paris",
+        "activities": [
+          "Notre-Dame Cathedral",
+          "Latin Quarter",
+          "Luxembourg Gardens"
+        ]
+      },
+      {
+        "day": 4,
+        "title": "Romantic Paris",
+        "activities": [
+          "Montmartre",
+          "Sacré-Cœur Basilica",
+          "Sunset dinner"
+        ]
+      },
+      {
+        "day": 5,
+        "title": "Versailles",
+        "activities": [
+          "Palace of Versailles",
+          "Royal Gardens",
+          "Evening leisure"
+        ]
+      },
+      {
+        "day": 6,
+        "title": "Local Exploration",
+        "activities": [
+          "Local cafés",
+          "Shopping",
+          "Photography tour"
+        ]
+      },
+      {
+        "day": 7,
+        "title": "Departure",
+        "activities": [
+          "Breakfast",
+          "Hotel checkout",
+          "Airport transfer"
+        ]
+      }
+    ],
+    "recommended_hotels": [
+      "Shangri-La Paris",
+      "Four Seasons Hotel George V",
+      "Le Bristol Paris"
+    ],
+    "recommended_restaurants": [
+      "Le Relais de l'Entrecôte",
+      "Le Jules Verne",
+      "L'As du Fallafel"
+    ],
+    "recommended_attractions": [
+      "Eiffel Tower",
+      "Louvre Museum",
+      "Arc de Triomphe",
+      "Notre-Dame Cathedral",
+      "Palace of Versailles",
+      "Montmartre"
+    ],
+    "transportation": "Rental car for regional travel and Metro for city exploration.",
+    "packing_tips": [
+      "Comfortable walking shoes",
+      "Lightweight clothing",
+      "Light jacket for evenings",
+      "Travel adapter",
+      "Portable power bank",
+      "Passport and travel documents"
+    ],
+    "travel_tips": [
+      "Book popular attractions in advance.",
+      "Keep copies of important documents.",
+      "Carry a reusable water bottle.",
+      "Learn a few basic French phrases.",
+      "Use contactless payments where possible."
+    ]
+  },
+  "email_delivery": {
+    "provider": "Gmail",
+    "status": "Sent",
+    "recipient": "sarah.johnson@example.com",
+    "sent_at": "2026-07-18T15:31:15Z"
+  },
+  "workflow": {
+    "platform": "n8n",
+    "ai_model": "Groq LLM",
+    "weather_provider": "Open-Meteo API",
+    "places_provider": "OpenStreetMap (Overpass API)",
+    "workflow_version": "1.0.0"
+  }
+}
